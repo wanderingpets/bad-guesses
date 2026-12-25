@@ -1,6 +1,6 @@
 # Bad Guesses
 
-Three party games about being confidently wrong, for one big screen and everybody's phone.
+Three party games about being confidently wrong. Everybody plays on their own phone, with or without a TV.
 
 - **Sticker Shock**: guess what things cost.
 - **Fat Chance**: guess the calories.
@@ -8,19 +8,18 @@ Three party games about being confidently wrong, for one big screen and everybod
 
 **Play:** https://wanderingpets.github.io/bad-guesses/
 
-1. Open the link on the TV or a laptop and pick a game.
-2. Everyone scans the code with their phone and types a name.
-3. The first phone in gets the Start button.
+**Just phones:** one person opens the link, picks a game, types a name and taps "Send the link". Everybody else opens it and types theirs.
 
-No TV? Open it on one phone, pick a game, and tap "Play on this phone too".
+**On the TV:** open the link on a laptop, pick a game and cast the tab. Everybody scans the code with their phone. Already playing on phones? Open the link on the laptop, type the room code and choose "Put the board up here". The game moves over, scores included.
+
+**Scoring:** nail it for 10 points, otherwise the closest guess gets 5.
 
 ## How it works
 
-It is a plain web page. No build step on the server, no accounts. A Firebase Realtime Database passes small messages between the big screen and the phones, inside a four-letter room.
+It is a plain web page. No accounts and nothing to install. One device runs the game, and a Firebase Realtime Database passes small messages between it and the phones, inside a four-letter room. If the device running the game goes quiet, any phone can take over.
 
 - `index.html`: all three games
 - `config.js`: the address of that database
 - `qr.js`: draws the join code ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT license)
-- `p/`: product photos
 
-Every price and calorie count links to its source in the in-game answer key.
+Photos load from [Wikimedia Commons](https://commons.wikimedia.org). Who took each one, and its license, is under "Photo credits" on the front page, or tap any photo during a game. Every price and calorie count links to its source in the in-game answer key.
