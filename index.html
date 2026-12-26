@@ -149,8 +149,8 @@ aside{display:flex;flex-direction:column;min-height:0}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .conf i{position:absolute;top:-60px;font:400 24px/1 var(--d);font-style:normal;background:#fff;color:var(--r);padding:5px 8px;border-radius:5px;animation:fall 2.6s cubic-bezier(.3,.1,.7,1) both}
 .conf i:nth-child(3n){background:var(--r);color:#fff}.conf i:nth-child(3n+1){background:var(--ink);color:var(--y)}
-@keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--a))}}
-@media(max-width:999px),(max-height:600px){
+@keyframes fall{to{transform:translate(var(--x),calc(112vh/var(--z,1))) rotate(var(--a))}}
+@media(max-width:999px),(max-height:440px){
  html,body{height:auto}body{min-height:100vh}
  #game{grid-template-columns:minmax(0,1fr)}
  .stage{flex:none;height:clamp(180px,28vw,380px)}
@@ -271,7 +271,7 @@ button.bird:hover{transform:translateY(-3px) rotate(-.6deg)}.bird .hen{flex:none
 .seat div{width:74px;height:70px;flex:none}.seat b{display:block;font:400 clamp(26px,2vw,36px)/1.05 var(--d);overflow-wrap:anywhere}.seat span{font-weight:600;font-size:15px;color:var(--mut)}
 #rclock{font:400 clamp(46px,4vw,68px)/1 var(--d);text-align:center;color:var(--led)}#rclock.hot{animation:beat .5s ease-in-out infinite alternate}
 .reg p{font-size:15px;text-align:center;color:#ffe9cf}
-@media(max-width:999px),(max-height:600px){#rank{grid-template-columns:minmax(0,1fr)}.per{grid-template-rows:repeat(5,auto)}.intro .cock{height:200px}.per li{min-height:68px}}
+@media(max-width:999px),(max-height:440px){#rank{grid-template-columns:minmax(0,1fr)}.per{grid-template-rows:repeat(5,auto)}.intro .cock{height:200px}.per li{min-height:68px}}
 @media(max-width:620px){.intro{grid-template-columns:minmax(0,1fr);justify-items:center}.intro .cock{height:130px}.heads{display:none}.per li,.per.two li{grid-template-columns:52px minmax(0,1fr)}.per .no small{display:none}.per.two .them{grid-column:2}.per.two .eg{grid-column:1;grid-row:2}.seat{order:-1}.bird .hen{width:40px;height:38px}
  [data-game=cals] .ans{width:calc(100% - 8px)}[data-game=cals] .nf.a{font-size:11.4cqw}[data-game=cals] .nf.b{font-size:7cqw}[data-game=cals] .price b{font-size:15cqw}[data-game=cals] .shelf{padding-top:40px}}
 
@@ -299,7 +299,7 @@ button.bird:hover{transform:translateY(-3px) rotate(-.6deg)}.bird .hen{flex:none
 @media(max-width:620px){.per li,.per.two li{grid-template-columns:52px minmax(0,1fr)}.per.two li{grid-template-columns:52px minmax(0,1fr)}.door .logo{width:min(74vw,300px)}#pick{font-size:21px}#pick small{font-size:14px}
  [data-game=cals] .nf.a{font-size:11.7cqw}[data-game=cals] .nf.b{font-size:8cqw}[data-game=cals] .price b{font-size:19cqw}}
 header .sm{flex:none}.slip li span:last-child,.slip .tot span:last-child{flex:none}
-@media(max-width:999px),(max-height:600px){[data-game=cals][data-phase=reveal] .prod{transform:translateX(calc(-50% + 26cqw)) translateY(-68cqh) scale(.44)}[data-game=cals][data-phase=reveal] .stage{height:clamp(450px,82vw,620px)}[data-game=cals] .ans{width:min(100%,560px)}}
+@media(max-width:999px),(max-height:440px){[data-game=cals][data-phase=reveal] .prod{transform:translateX(calc(-50% + 26cqw)) translateY(-68cqh) scale(.44)}[data-game=cals][data-phase=reveal] .stage{height:clamp(450px,82vw,620px)}[data-game=cals] .ans{width:min(100%,560px)}}
 @media(max-width:620px){[data-game=cals][data-phase=reveal] .prod{transform:translateX(calc(-50% + 24cqw)) translateY(-74cqh) scale(.4)}#rbody .pool{order:-1}#rank[data-step=truth] .seat,#rank[data-step=group] .seat,#rank[data-step=out] .seat{display:none}}
 /* players on phones, as seen on the big screen */
 .reg.wait #disp,.reg.wait #keys,.reg.wait #lock{display:none}#waits{display:none}.reg.wait #waits{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:120px;margin-top:12px}
@@ -359,6 +359,8 @@ body:not([data-phase=hub]) #joinbar{display:none}
 #cred{display:block;margin:0 auto;padding:0 16px;font-weight:600;font-size:14px;color:#fffc;text-decoration:underline;text-underline-offset:4px;min-height:44px}.dpic>span .frm .ph{border-width:6px}.dpic>span:has(.frm){margin:0 -2%}#cred[hidden],body:not([data-phase=hub]) #cred{display:none}
 #klist .crs{display:block}#klist .crs li{display:flex;justify-content:space-between;gap:18px;font-size:14px;font-weight:600}#klist .crs li span:last-child{text-align:right;color:var(--mut);font-weight:500}
 #back{display:block;margin:0 16px 14px;min-height:60px;border-radius:14px;background:var(--ink);color:#fff;font:400 21px/1 var(--d)}#back[hidden],body:not([data-phase=hub]) #back{display:none}
+/* things fly in from outside the page during a round: no scroll bar flash, scrolling itself stays */
+@media(min-width:1000px) and (min-height:441px){html:has(body:is([data-phase=guess],[data-phase=reveal],[data-phase=rank])){scrollbar-width:none}html:has(body:is([data-phase=guess],[data-phase=reveal],[data-phase=rank]))::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body data-phase="hub" data-game="price">
@@ -1632,6 +1634,8 @@ document.addEventListener('click',e=>{const i=e.target.closest?.('.pim .ph,.rim 
 /* ---------- helpers ---------- */
 const DB=(window.GAME_DB||'').trim().replace(/\/+$/,''),LIVE=/^https:\/\/|^http:\/\/(localhost|127\.)/.test(DB),PHONE=LIVE?(location.hash.slice(1).match(/^[a-z]{4}$/i)||[''])[0].toUpperCase():'';
 const SMALL=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse) and (max-width:950px)').matches;
+/* a short, wide window (a tab cast from a small laptop) shows the whole board a size smaller, not half of it */
+const fit=()=>{const z=!SMALL&&!PHONE&&innerWidth>=1000&&innerHeight>440&&innerHeight<740?Math.max(.6,innerHeight/760):1,s=document.body.style;s.zoom=z<1?z.toFixed(3):'';s.setProperty('--z',z.toFixed(3))};addEventListener('resize',fit);setTimeout(fit);
 const $=q=>document.querySelector(q),SECS=30,TALK=90,KEY='sticker-shock-1';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 const money=v=>v<1?Math.round(v*100)+'¢':'$'+v.toLocaleString('en-US',Number.isInteger(v)?{}:{minimumFractionDigits:2,maximumFractionDigits:2});
