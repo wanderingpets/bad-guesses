@@ -354,22 +354,23 @@ body:not([data-phase=hub]) #joinbar{display:none}
 @media(min-width:1000px) and (min-height:441px){html:has(body:is([data-phase=guess],[data-phase=reveal],[data-phase=rank])){scrollbar-width:none}html:has(body:is([data-phase=guess],[data-phase=reveal],[data-phase=rank]))::-webkit-scrollbar{display:none}}
 .nb{white-space:nowrap}
 
-/* ---------- results on a line. --t: when a piece lands, --e: how long the clock has been running, so a redraw never starts over ---------- */
+/* ---------- results on a line. A piece is hidden until its moment (on), and only moves if it lands while you watch (now) ---------- */
+.ruler [data-t]{visibility:hidden}.ruler .on{visibility:visible}
 .ruler{position:relative;margin:0 6px;min-width:0}.ruler>*{position:absolute}
 .ruler .ax{left:0;right:0;bottom:30px;height:4px;border-radius:2px;background:var(--ink)}
 .ruler .t{bottom:0;transform:translateX(-50%);font-weight:600;font-size:clamp(15px,1.15vw,18px);line-height:21px;color:var(--mut);white-space:nowrap}
 .ruler .t::before{content:"";position:absolute;left:50%;bottom:24px;width:3px;height:16px;margin-left:-1.5px;background:var(--ink)}
 .ruler .far{left:auto;right:0;transform:none}.ruler .far::before{display:none}
 .ruler .u{bottom:27px;width:2px;height:10px;margin-left:-1px;background:#1b130d80}
-.ruler .mk{bottom:25px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1;animation:seen .01s linear calc(var(--t) - var(--e)) backwards}
-.ruler .ok{bottom:30px;height:15px;background:var(--r);opacity:.22;border-radius:4px 4px 0 0;min-width:4px;animation:seen .01s linear calc(var(--t) - var(--e)) backwards}
-.ruler .ln{top:0;bottom:22px;width:6px;margin-left:-3px;border-radius:3px;background:var(--r);z-index:1;transform-origin:50% 100%;animation:slam .34s cubic-bezier(.5,0,.4,1.5) calc(var(--t) - var(--e)) backwards}
-.ruler .fl{top:0;font:400 clamp(28px,2.5vw,42px)/1 var(--d);color:var(--r);white-space:nowrap;animation:slam .34s cubic-bezier(.5,0,.4,1.5) calc(var(--t) - var(--e)) backwards}
+.ruler .mk{bottom:25px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1}
+.ruler .ok{bottom:30px;height:15px;background:var(--r);opacity:.22;border-radius:4px 4px 0 0;min-width:4px}
+.ruler .ln{top:0;bottom:22px;width:6px;margin-left:-3px;border-radius:3px;background:var(--r);z-index:1;transform-origin:50% 100%}.ruler .ln.now,.ruler .fl.now{animation:slam .34s cubic-bezier(.5,0,.4,1.5) backwards}
+.ruler .fl{top:0;font:400 clamp(28px,2.5vw,42px)/1 var(--d);color:var(--r);white-space:nowrap}
 @keyframes slam{from{transform:translateY(-34px) scaleY(.2);opacity:0}}
-.ruler .g{white-space:nowrap;background:var(--y);color:var(--ink);border-radius:7px;padding:0 11px;font-weight:700;font-size:clamp(16px,1.4vw,25px);line-height:1.7;z-index:2;animation:plop .42s cubic-bezier(.3,1.5,.5,1) calc(var(--t) - var(--e)) backwards}
+.ruler .g{white-space:nowrap;background:var(--y);color:var(--ink);border-radius:7px;padding:0 11px;font-weight:700;font-size:clamp(16px,1.4vw,25px);line-height:1.7;z-index:2}.ruler .g.now{animation:plop .42s cubic-bezier(.3,1.5,.5,1) backwards}
 .ruler.many .g{font-size:15px;line-height:26px;padding:0 9px}
 .ruler .g.x{background:#ece6dc;color:var(--mut);text-decoration:line-through}.ruler .g.me{box-shadow:0 0 0 3px var(--ink)}.ruler .g.w{background:var(--r);color:#fff;z-index:3}
-.ruler .st{width:3px;margin-left:-1.5px;background:#1b130d66;animation:seen .01s linear calc(var(--t) - var(--e) + .2s) backwards}
+.ruler .st{width:3px;margin-left:-1.5px;background:#1b130d66}
 @keyframes plop{0%{transform:translateY(-120px) rotate(7deg);opacity:0}60%{transform:none;opacity:1}78%{transform:translateY(-7px)}}
 /* the box next to it: closest so far, then the winner */
 .res{grid-template-columns:clamp(190px,18vw,310px) minmax(0,1fr)}.win{max-width:none;animation:none}.win>div{animation:rise .22s ease-out}.win b{overflow-wrap:anywhere}
@@ -1359,7 +1360,7 @@ function drawReveal(fresh){const it=cur(),g=G(),Q=drops(),W=S.last.filter(x=>x.p
  box('#win',Q.length?"Who's closest?":'','...');ruler();drawBoard();if(!hush){call();return}
  const end=()=>{call();W.length?sfx.ching():sfx.dud();if(ten)confetti()};rush=()=>{GO(0);ruler();end()};
  $('#pr').textContent=g.zero;later1(950,()=>{sfx.beep();sfx.slam();roll($('#pr'),it.p,g)});later1(1900,price);
- Q.forEach((q,i)=>later1(T.at+i*T.gap+170,()=>{landed.add(q.id);sfx.drop(Q.length>1?i/(Q.length-1):1);drawBoard(1);if(i<Q.length-1)box('#win',q.x?'Too high, so out':'Closest so far',esc(q.n),`${off$(q.v,it.p)} ${q.x?'over':'off'}`)}));later1(T.end,end)}
+ Q.forEach((q,i)=>later1(T.at+i*T.gap+190,()=>{landed.add(q.id);sfx.drop(Q.length>1?i/(Q.length-1):1);drawBoard(1);if(i<Q.length-1)box('#win',q.x?'Too high, so out':'Closest so far',esc(q.n),`${off$(q.v,it.p)} ${q.x?'over':'off'}`)}));later1(T.end,end)}
 /* ---------- results on a line, same as the other games ----------
    P the answer and a its label, Q the guesses from worst to best {n name, s text, v value, w winner, x out, me}, T the clock, past how long it has been running.
    Always to scale, so the closest one also looks closest. Anything absurdly high waits at the right edge with an arrow */
@@ -1368,12 +1369,14 @@ function line(el,o){if(!el)return;el.redo=()=>line(el,o);if(!el.seen){el.seen=1;
  const{P,Q,T}=o,sm=!!o.sm,near=Q.length?Math.min(...Q.map(q=>Math.abs(q.v-P))):0,R=o.R??Math.max(P*2.5,near*3),far=v=>v-P>R+1e-9,V=[P,...Q.map(q=>far(q.v)?P+R:q.v)],a=Math.min(...V),b=Math.max(...V),d=Math.max((b-a)*1.3,P*.5||1),lo=Math.max(0,(a+b-d)/2),hi=o.hi||(a+b+d)/2,X=v=>far(v)?1:Math.max(0,Math.min(1,(v-lo)/(hi-lo))),pc=v=>(X(v)*100).toFixed(2)+'%';
  const want=(hi-lo)/(sm?5:7),z=10**Math.floor(Math.log10(want)+1e-9),f=want/z,lead=f<=1?1:f<=2?2:f<=5?5:10,U=o.unit||1e-3,st=o.step||Math.max(U,lead*z),k0=o.step||lead===2?2:5,k=Math.abs(st/k0/U-Math.round(st/k0/U))>1e-6?1:k0,u=st/k;let h='<div class="ax"></div>';const pin=Q.some(q=>far(q.v));
  for(let i=Math.ceil(lo/u-1e-6);i*u<=hi+1e-9;i++){const v=+(i*u).toFixed(6),x=X(v)*w;if(i%k)h+=`<i class="u" style="left:${pc(v)}"></i>`;else h+=`<span class="t" style="left:${pc(v)}">${x<(sm?10:0)||x>w-(pin?46:sm?10:0)?'':o.tick(v)}</span>`}if(o.end)h+=`<span class="t far">${o.end}</span>`;
- const x0=X(P),land=i=>`--t:${Math.round(T.at+i*T.gap)}ms`;if(o.tol)h+=`<i class="ok" style="left:${pc(o.tol[0])};width:${((X(o.tol[1])-X(o.tol[0]))*100).toFixed(2)}%;--t:${T.at-700}ms"></i>`;
- el.innerHTML=h+Q.map(q=>`<i class="mk" style="left:${pc(q.v)};--t:${o.mk||0}ms"></i>`).join('')+`<i class="ln" style="left:${pc(P)};--t:${o.an??T.at-700}ms"></i><b class="fl" style="${x0>.6?`right:${((1-x0)*100).toFixed(2)}%;margin-right:.32em`:`left:${pc(P)};margin-left:.32em`};--t:${o.an??T.at-700}ms">${o.a}</b>`+Q.map((q,i)=>`<span class="g${q.w?' w':''}${q.x?' x':''}${q.me?' me':''}" style="${land(i)}">${esc(q.n)} · ${esc(q.s)}${far(q.v)?' ▸':''}</span>`).join('');
+ const x0=X(P),land=i=>`data-t="${Math.round(T.at+i*T.gap)}"`,an=o.an??T.at-700;if(o.tol)h+=`<i class="ok" data-t="${an}" style="left:${pc(o.tol[0])};width:${((X(o.tol[1])-X(o.tol[0]))*100).toFixed(2)}%"></i>`;
+ el.innerHTML=h+Q.map(q=>`<i class="mk" data-t="${o.mk||0}" style="left:${pc(q.v)}"></i>`).join('')+`<i class="ln" data-t="${an}" style="left:${pc(P)}"></i><b class="fl" data-t="${an}" style="${x0>.6?`right:${((1-x0)*100).toFixed(2)}%;margin-right:.32em`:`left:${pc(P)};margin-left:.32em`}">${o.a}</b>`+Q.map((q,i)=>`<span class="g${q.w?' w':''}${q.x?' x':''}${q.me?' me':''}" ${land(i)}>${esc(q.n)} · ${esc(q.s)}${far(q.v)?' ▸':''}</span>`).join('');
  const C=[...el.querySelectorAll('.g')],lay=()=>{const L=[];for(let i=C.length-1;i>=0;i--){const s=C[i].offsetWidth,c=X(Q[i].v)*w,x=Math.max(0,Math.min(w-s,c-s/2));let n=0;while(L[n]?.some(([p,q])=>x<q+6&&x+s>p-6))n++;(L[n]??=[]).push([x,x+s]);C[i].at=[x,n,c]}return L.length};
  el.classList.remove('many');let n=lay();if(n>(o.lanes||(sm?5:3))){el.classList.add('many');n=lay()}const ch=(C[0]?.offsetHeight||(sm?25:34))+(sm?5:7),foot=sm?32:44,ax=sm?25:33;
- C.forEach((c,i)=>{const[x,n,cx]=c.at,m=document.createElement('i');c.style.left=x+'px';c.style.bottom=foot+n*ch+'px';m.className='st';m.style.cssText=`left:${cx}px;bottom:${ax}px;height:${foot-ax+n*ch}px;${land(i)}`;el.append(m)});
- el.style.height=foot+Math.max(1,n)*ch+el.querySelector('.fl').offsetHeight+(sm?5:8)+'px';el.style.setProperty('--e',Math.round(Math.max(0,Math.min(1e6,o.past())))+'ms')}
+ C.forEach((c,i)=>{const[x,n,cx]=c.at,m=document.createElement('i');c.style.left=x+'px';c.style.bottom=foot+n*ch+'px';m.className='st';m.dataset.t=T.at+i*T.gap+200;m.style.cssText=`left:${cx}px;bottom:${ax}px;height:${foot-ax+n*ch}px`;el.append(m)});
+ el.style.height=foot+Math.max(1,n)*ch+el.querySelector('.fl').offsetHeight+(sm?5:8)+'px';
+ /* the same timers that change the words drop the pieces, so the two can never drift apart, however slow the phone */
+ const p=o.past();el.querySelectorAll('[data-t]').forEach(x=>{const d=x.dataset.t-p;if(d<=0)x.classList.add('on');else later1(d,()=>x.classList.add('on','now'))})}
 function ruler(){if(S.phase!=='reveal')return;const g=G(),P=cur().p,t=g.tol(P);line($('#ruler'),{P,a:esc(g.fmt(P)),Q:drops(),T,past,tick:v=>v?g.tick(v):g.zero,unit:g.dec?.01:1,tol:[P-t,O().rule==='under'?P:P+t]})}
 function confetti(F=G().flakes){const b=document.createElement('div');b.className='conf';b.setAttribute('aria-hidden','true');b.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${Math.random()*100}%;--x:${(Math.random()*30-15).toFixed(0)}vw;--a:${(Math.random()*900-450).toFixed(0)}deg;animation-delay:${(Math.random()*.7).toFixed(2)}s">${F[i%5]}</i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),3600)}
 
@@ -1547,7 +1550,7 @@ const buzz=n=>{try{if(navigator.userActivation?.hasBeenActive!==false)navigator.
 const ROAST=['Not even close.','Bold. Wrong, but bold.','Bless your heart.','We need to talk.','Were you guessing for a different planet?','Somebody check on this one.'],roast=k=>ROAST[[...String(D.rid)].reduce((a,c)=>a+c.charCodeAt(0),k)%ROAST.length];
 const nth=b=>b+(b%100>10&&b%100<14?'th':['th','st','nd','rd'][b%10]||'th'),seatMe=()=>D.rk?.seat===me.pid;
 let here=SMALL||RIDE;const screen1=location.search==='?tv';
-function which(){if(D===undefined)return'load';if(D===null)return'none';if(!myRow())return asked&&!kicked?'asking':here?'join':'screen:'+D.solo;const p=D.ph;
+function which(){if(D===undefined)return'load';if(D===null)return'none';if(!myRow())return asked&&!kicked?'asking:'+D.gm:here?'join:'+D.gm:'screen:'+D.solo;const p=D.ph;
  if(p==='guess')return(BY[D.id]?'guess:':'stale:')+D.rid;if(p==='rank'){const r=D.rk;if(r.s==='look')return'look';if(r.s==='out')return'rout:'+D.rid;if(r.s==='truth')return'rwait';if(seatMe())return(r.held||sent===D.rid?'rheld:':'rseat:')+D.rid+r.s;if(r.s==='intro')return'rintro:'+D.rid;if(r.gok)return'look';return(sent===D.rid?'rin:':'rank:')+D.rid}
  return p==='hub'||p==='lobby'?['wait',p,D.gm,top1(),D.capn,D.can,D.n,D.solo].join(':'):p==='reveal'||p==='final'?[p,D.rid,top1(),D.capn].join(':'):p==='look'?'look':'stale'}
 const ptop=()=>`<header class="ptop"><b>${D.ph==='hub'?'Bad Guesses':esc(GAMES[D.gm].name)}</b>${hostrow()||`${RIDE&&D.ph==='lobby'?'<button type="button" class="peek" data-do="peek">Settings</button>':`<i>${PHONE}</i>`}${SMALL||RIDE?'':`<button type="button" class="peek" data-do="board">${D.solo?'Put the board up here':'Move the board here'}</button>`}<span class="chip">${esc(myRow()?.[1]||me.name||'')}</span>`}</header>`;
@@ -1603,8 +1606,8 @@ const PAGE={
 function padState(){const g=GAMES[D.gm],v=valOf(ty,g),b=$('#plock'),d=$('#pdisp');if(!b)return;d.innerHTML=ty===''&&kept!=null?esc(g.fmt(kept)):showT(ty,g);d.classList.toggle('kept',kept!=null&&(ty===''||v===kept));const same=kept!=null&&(v==null||v===kept);b.disabled=v==null||same;b.textContent=same?'Locked in':kept!=null?'Change it':'Lock in';const L=D.pl.filter(x=>x[3]).length+(kept!=null&&!myRow()?.[3]?1:0);$('#pnote').textContent=kept!=null&&ty!==''&&v!==kept?`${g.fmt(kept)} is locked in. Tap Change it to switch.`:kept!=null?`You can still change it. ${L} of ${D.pl.length} locked in.`:`${L} of ${D.pl.length} locked in`}
 function drawPhone(){const v=which(),P=$('#phone');if(D?.gm)document.body.dataset.game=D.gm;
  const upd=()=>{const e=$('#pwait');if(e)e.textContent=D.ph==='rank'&&D.rk.s!=='intro'?`${D.rk.ok.length+(view.startsWith('rin')&&!D.rk.ok.includes(me.pid)?1:0)} of ${D.rk.nv} locked in. ${D.rk.who} is ${D.rk.held?'in too':'still deciding'}.`:'';const l=$('#plist');if(l)l.innerHTML=board();if(D?.ph==='guess')padState()};
- if(v===view||view==='rename'&&v.startsWith('wait')){upd();return}const same=view.split(':')[0]===v.split(':')[0]&&v.startsWith('wait'),y=scrollY;view=v;const k=v.split(':')[0];
- P.innerHTML=(['load','none','join','asking','screen'].includes(k)?'':ptop())+PAGE[k]()+'<p id="poops" role="alert" hidden></p><div id="presc" role="alert" hidden><p></p><button type="button" class="big" data-do="rescue">Run it from this phone</button></div>';P.className='v-'+k+(same?' same':'');upd();if(k==='guess'||k==='rank'||k==='rseat')buzz(40);if(k==='reveal'&&!live&&won(myAt()))buzz([60,40,60]);scrollTo(0,same?y:0);if(['reveal','rout','final'].includes(k))playOut();else stopClock()}
+ if(v===view||view==='rename'&&v.startsWith('wait')){upd();return}const same=view.split(':')[0]===v.split(':')[0]&&v.startsWith('wait'),y=scrollY,k=v.split(':')[0],i0=k==='join'&&view.startsWith('join')?P.querySelector('[name=n]'):null,typed=i0&&[i0.value,document.activeElement===i0];view=v;
+ P.innerHTML=(['load','none','join','asking','screen'].includes(k)?'':ptop())+PAGE[k]()+'<p id="poops" role="alert" hidden></p><div id="presc" role="alert" hidden><p></p><button type="button" class="big" data-do="rescue">Run it from this phone</button></div>';P.className='v-'+k+(same?' same':'');upd();if(k==='guess'||k==='rank'||k==='rseat')buzz(40);if(k==='reveal'&&!live&&won(myAt()))buzz([60,40,60]);if(typed){const i=P.querySelector('[name=n]');i.value=typed[0];if(typed[1])i.focus()}scrollTo(0,same?y:0);if(['reveal','rout','final'].includes(k))playOut();else stopClock()}
 /* a result this phone was there for plays out. One it walked in on is simply shown */
 const resKey=d=>!d?'':d.ph==='reveal'?'r'+d.rid:d.ph==='rank'&&d.rk?.s==='out'?'o'+d.rid:d.ph==='final'?'f'+d.rid:'';
 function onPub(path,v){if(path!=='/')return;let n=null;try{n=typeof v==='string'?JSON.parse(v):null}catch{}if(n&&D&&(n.e||1)<(D.e||1))return;clearTimeout(ask.t);nag(0);if(n&&(!Array.isArray(n.pl)||!Object.hasOwn(GAMES,n.gm)))n=null;const was=!!myRow(),r0=D?.rid,d0=D;D=n;const nk=resKey(D);if(!nk)live=0;else if(nk!==resKey(d0)){const fin=D.ph==='final',there=!!d0&&was&&(fin?d0.ph!=='lobby'&&d0.ph!=='hub':!!D.solo&&d0.rid===D.rid);T=pace(pguess().length,WHEN[fin?'avg':D.ph==='rank'?'rank':'num']);live=there&&!calm?1:0;GO(live);hold=performance.now()+(there&&D.solo?T.end:1100)}
