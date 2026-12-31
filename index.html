@@ -1528,7 +1528,7 @@ const POS=[0,1,2,3,4],WT=[5,4,3,2,1],total=a=>a.reduce((s,x)=>s+x,0),far2=(t,v)=
 /* what each miss cost. It always adds up to exactly what is missing from 100 */
 const costs=(t,v)=>{const q=far2(t,v),s=total(q),L=100-grade(t,v);if(!s)return q;const e=q.map(x=>x*L/s),f=e.map(Math.floor);e.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,L-total(f)).forEach(([,i])=>f[i]++);return f};
 /* no kind picked means all of them. Tap one and it is only that one, tap more to mix */
-const kinds=()=>S.set.rank.ais.filter(k=>KINDS[k]),lists=()=>{const a=kinds();return a.length?RANKS.filter(x=>a.includes(x.k)):RANKS},flipK=(a,k)=>{const b=k==='all'?[]:a.includes(k)?a.filter(x=>x!==k):[...a,k];return b.length===Object.keys(KINDS).length?[]:b},flipKind=k=>{S.set.rank.ais=flipK(kinds(),k);save()};
+const kinds=()=>(S.set.rank.ais||[]).filter(k=>KINDS[k]),lists=()=>{const a=kinds();return a.length?RANKS.filter(x=>a.includes(x.k)):RANKS},flipK=(a,k)=>{const b=k==='all'?[]:a.includes(k)?a.filter(x=>x!==k):[...a,k];return b.length===Object.keys(KINDS).length?[]:b},flipKind=k=>{S.set.rank.ais=flipK(kinds(),k);save()};
 const chipsOf=(a,x)=>[['all','All'],...Object.entries(KINDS)].map(([k,v])=>`<button type="button" ${x} data-v="${k}" aria-pressed="${k==='all'?!a.length:a.includes(k)}">${v}</button>`).join('');
 const deal=()=>{const P=lists();let left=P.filter(x=>!S.seen.rank.includes(x.id));if(!left.length){S.seen.rank=S.seen.rank.filter(id=>!P.some(x=>x.id===id));left=P}const L=shuffle(left)[0];S.seen.rank.push(L.id);save();return{...L,x:shuffle(L.x)}};
 const seat=()=>pl(S.rk.order[S.rk.r]),voters=()=>phones().filter(x=>x.id!==S.rk.order[S.rk.r]);
@@ -1730,7 +1730,7 @@ let beat=performance.now();setInterval(()=>{const now=performance.now();if(now-b
 const NEW=['food','tech','home','wear','toys'],aisles=a=>{a=(a||[]).flatMap(k=>k==='now'?NEW:[k]).filter(k=>AIS[k]);return a.length?a:Object.keys(AIS)};
 function start(d){
  $('#pb').setAttribute('d',star(22,405,300,.86));
- if(d?.players){if(d.v===2)S={...S,...d};else{const{n,ais,rule,seen,...x}=d;S={...S,...x,v:2,game:'price',seen:{...S.seen,price:seen||[]}};S.set.price={n:n||15,ais:aisles(ais),rule:rule||'closest'}}}
+ if(d?.players){if(d.v===2){const B=S;S={...B,...d,set:Object.fromEntries(Object.entries(B.set).map(([k,v])=>[k,{...v,...d.set?.[k]}])),seen:{...B.seen,...d.seen}}}else{const{n,ais,rule,seen,...x}=d;S={...S,...x,v:2,game:'price',seen:{...S.seen,price:seen||[]}};S.set.price={n:n||15,ais:aisles(ais),rule:rule||'closest'}}}
  else try{const m=JSON.parse(localStorage.getItem(KEY)||'{}');if(m.v===2){for(const k in S.set)Object.assign(S.set[k],m.set?.[k]);Object.assign(S.seen,m.seen)}else if(m.names){S.set.price={n:m.n||15,ais:aisles(m.ais),rule:m.rule||'closest'};S.seen.price=m.seen||[]}S.snd=m.snd??true;S.set.price.ais=aisles(S.set.price.ais);if(!S.set.cals.m&&['in','drive','treat'].every(k=>S.set.cals.ais.includes(k)))S.set.cals.ais=Object.keys(MENU);S.set.cals.m=1;if(!LIVE)(m.names||[]).forEach(x=>add(x))}catch{}
  sound();const ph=S.phase;
  if((ph==='guess'||ph==='reveal')&&!cur())return hub();if(S.game==='rank'&&S.rk&&S.rk.v!==2){S.rk=null;return ph==='rank'||ph==='final'?lobby():hub()}
