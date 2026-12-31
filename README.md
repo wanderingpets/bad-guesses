@@ -1,10 +1,11 @@
 # Bad Guesses
 
-Three party games about being confidently wrong. Everybody plays on their own phone, with or without a TV.
+Four party games about being confidently wrong. Everybody plays on their own phone, with or without a TV.
 
 - **Sticker Shock**: guess what things cost.
 - **Fat Chance**: guess the calories.
 - **Pecking Order**: one friend secretly ranks five things, everyone else predicts the order. 271 lists: funny, personality, roasting, arts, food, travel, dating, pet peeves, what if, throwbacks and work, or write your own.
+- **Under Wraps**: twenty questions. One of you hides something under a sheet, everybody else asks yes or no questions, and every answer puts something new on the stage: it breathes, it grows, somebody sets out a fork. 368 secrets, or hide your own.
 
 **Play:** https://wanderingpets.github.io/bad-guesses/
 
@@ -16,14 +17,16 @@ Three party games about being confidently wrong. Everybody plays on their own ph
 
 **Scoring, Pecking Order:** drag the five cards into order. Everybody scores, up to 100. It is a weighted standard deviation: how far your cards ended up from where they belong, with number 1 counting five times as much as number 5. Random guessing averages 33. The reveal shows everybody's list, with a silhouette from the right spot to where each person put it.
 
-The end screen of every game shows who was closest on average.
+**Scoring, Under Wraps:** a secret is worth 100 points. Every question hands 4 of them from whoever guesses it to whoever is keeping it. A wrong guess uses up a question. After 20 questions everybody gets one last guess, and if nobody has it the keeper takes all 100.
+
+The end screen shows who was closest on average, or whose secret held out the longest.
 
 ## How it works
 
 It is a plain web page. No accounts and nothing to install. One device runs the game, and a Firebase Realtime Database passes small messages between it and the phones, inside a four-letter room. If the device running the game goes quiet, any phone can take over.
 
-- `index.html`: all three games
+- `index.html`: all four games
 - `config.js`: the address of that database
 - `qr.js`: draws the join code ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT license)
 
-Only things with a real photo are in the games. Photos load from [Wikimedia Commons](https://commons.wikimedia.org). Who took each one, and its license, is under "Photo credits" on the front page, or tap any photo during a game. Every price and calorie count links to its source in the in-game answer key.
+Sticker Shock and Fat Chance only use things with a real photo. Photos load from [Wikimedia Commons](https://commons.wikimedia.org). Who took each one, and its license, is under "Photo credits" on the front page, or tap any photo during a game. Every price and calorie count links to its source in the in-game answer key.
