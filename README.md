@@ -19,7 +19,9 @@ Four party games about being confidently wrong. Everybody plays on their own pho
 
 **Scoring, Under Wraps:** a secret is worth 100 points. Every question hands 4 of them from whoever guesses it to whoever is keeping it. A wrong guess uses up a question. After 20 questions everybody gets one last guess, and if nobody has it the keeper takes all 100.
 
-The end screen shows who was closest on average, or whose secret held out the longest.
+**Results take their time.** The reveal goes one step at a time, then the gossip starts: three things worth saying about that round, like "Turn Marcus's list upside down and it scores 91 instead of 4." A result stays up until everybody has tapped Next, or ten seconds after half of you (or the host) have. The button on the TV moves on right away.
+
+**The end:** who was closest on average, or whose secret held out the longest. Pecking Order adds three more pages: the statistical roast (one for every player), the Henhouse awards, and a grid of who knows who. The TV turns the pages by itself, and phones get each one after the TV has shown it. Every number in there is calculated from what people really did, some of it against all 120 ways to order five things.
 
 ## How it works
 
