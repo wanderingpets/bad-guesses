@@ -4,7 +4,7 @@ Three party games about being confidently wrong. Everybody plays on their own ph
 
 - **Sticker Shock**: guess what things cost.
 - **Fat Chance**: guess the calories.
-- **Pecking Order**: one friend secretly ranks five things, everyone else predicts the order.
+- **Pecking Order**: one friend secretly ranks five things, everyone else predicts the order. 271 lists: funny, personality, roasting, arts, food, travel, dating, pet peeves, what if, throwbacks and work, or write your own.
 
 **Play:** https://wanderingpets.github.io/bad-guesses/
 
@@ -12,7 +12,11 @@ Three party games about being confidently wrong. Everybody plays on their own ph
 
 **On the TV:** open the link on a laptop, pick a game and cast the tab. Everybody scans the code with their phone. Already playing on phones? Open the link on the laptop, type the room code and choose "Put the board up here". The game moves over, scores included.
 
-**Scoring:** nail it for 10 points, otherwise the closest guess gets 5. After every round the guesses land on a line one at a time, farthest first, closest last, and the end screen shows who was closest on average.
+**Scoring, Sticker Shock and Fat Chance:** nail it for 10 points, otherwise the closest guess gets 5. After every round the guesses land on a line one at a time, farthest first, closest last.
+
+**Scoring, Pecking Order:** drag the five cards into order. Everybody scores, up to 100. It is a weighted standard deviation: how far your cards ended up from where they belong, with number 1 counting five times as much as number 5. Random guessing averages 33. The reveal shows everybody's list, with a silhouette from the right spot to where each person put it.
+
+The end screen of every game shows who was closest on average.
 
 ## How it works
 
